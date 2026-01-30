@@ -1,0 +1,94 @@
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+
+    /* Svetlo-hnedý / champagne základ */
+    background: linear-gradient(
+        180deg,
+        #e9dfd3,
+        #f3ece4
+    );
+
+    color: #ffffff;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ART POZADIE – jemné vrstvy */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(120, 90, 60, 0.25), transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(0, 0, 0, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(120, 90, 60, 0.18), transparent 40%);
+    animation: floatBg 20s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* Jemný film grain */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 3px 3px;
+    pointer-events: none;
+}
+
+@keyframes floatBg {
+    from { transform: translateY(-2%) rotate(0deg); }
+    to   { transform: translateY(2%) rotate(1deg); }
+}
+
+/* OBSAH */
+.box {
+    position: relative;
+    z-index: 2;
+    padding: 60px;
+    max-width: 1200px;
+}
+
+/* VEĽKÝ HERO TEXT */
+.hero {
+    font-size: clamp(56px, 10vw, 140px);
+    font-weight: 200;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin: 0 0 40px 0;
+}
+
+/* Podtext */
+.sub {
+    font-size: 18px;
+    opacity: 0.85;
+    max-width: 420px;
+    margin-bottom: 60px;
+    line-height: 1.6;
+}
+
+/* TLAČIDLO – čierne */
+.btn {
+    display: inline-block;
+    padding: 18px 56px;
+
+    background: #111;
+    color: #fff;
+
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 3px;
+    border: none;
+
+    transition: all 0.4s ease;
+}
+
+.btn:hover {
+    background: #000;
+}
